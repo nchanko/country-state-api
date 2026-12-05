@@ -2,9 +2,15 @@
   "name": "country-state-api",
   "main": "src/index.ts",
   "compatibility_date": "2026-07-16",
-  // Production hostname as a Custom Domain: Cloudflare creates and owns its DNS
+  // Production hostnames as Custom Domains: Cloudflare creates and owns each DNS
   // record and certificate, so there is no hand-made record to keep in sync.
-  "routes": [{ "pattern": "country-api.drnyeinchan.com", "custom_domain": true }],
+  // country-api.medaius.com is the Medaius name for the same Worker (2026-12-05):
+  // Medaius apps call it, so clinics never see a personal domain. The first name
+  // stays, because medaius-emr and other callers still use it.
+  "routes": [
+    { "pattern": "country-api.drnyeinchan.com", "custom_domain": true },
+    { "pattern": "country-api.medaius.com", "custom_domain": true }
+  ],
   // Keep the workers.dev URL so a deploy can be checked outside production.
   "workers_dev": true,
   "assets": {
